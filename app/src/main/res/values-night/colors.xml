@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Teal Colors for Night Mode -->
+    <color name="teal_700">#80CBC4</color>
+    <color name="teal_500">#26A69A</color>
+    <color name="teal_200">#80CBC4</color>
+    <color name="teal_900">#004D40</color>
+
+    <!-- UI Surface & Background Colors for Night Mode -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="background_light">#121212</color>
+    <color name="surface_light">#1E1E1E</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#B0B0B0</color>
+
+    <!-- Accent & Status -->
+    <color name="color_accent">#80CBC4</color>
+    <color name="card_border">#333333</color>
+    <color name="error_color">#EF5350</color>
+</resources>

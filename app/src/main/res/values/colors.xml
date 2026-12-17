@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Teal Colors -->
+    <color name="teal_700">#00796B</color>
+    <color name="teal_500">#009688</color>
+    <color name="teal_200">#80CBC4</color>
+    <color name="teal_900">#004D40</color>
+
+    <!-- UI Surface & Background Colors -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="background_light">#F5F7FA</color>
+    <color name="surface_light">#FFFFFF</color>
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+
+    <!-- Accent & Status -->
+    <color name="color_accent">#00796B</color>
+    <color name="card_border">#E0E0E0</color>
+    <color name="error_color">#D32F2F</color>
+</resources>
