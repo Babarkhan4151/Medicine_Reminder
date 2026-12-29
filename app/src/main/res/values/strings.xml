@@ -51,4 +51,78 @@
     <string name="card_title_profile">Profile</string>
     <string name="desc_logo">Medicine Reminder Logo</string>
     <string name="desc_user_icon">User Avatar Icon</string>
+
+    <!-- Part 2 Strings -->
+    <string name="tab_today">Today</string>
+    <string name="tab_all_medicines">All Medicines</string>
+    <string name="tab_history">History</string>
+
+    <string name="menu_add_medicine">Add Medicine</string>
+    <string name="menu_search">Search</string>
+    <string name="menu_sort">Sort A-Z</string>
+    <string name="menu_clear_history">Clear History</string>
+    <string name="menu_logout">Logout</string>
+    <string name="menu_edit">Edit</string>
+    <string name="menu_delete">Delete</string>
+    <string name="menu_mark_taken">Mark as Taken</string>
+    <string name="menu_mark_skipped">Mark as Skipped</string>
+    <string name="menu_snooze">Snooze 10 min</string>
+    <string name="menu_details">Details</string>
+
+    <string name="drawer_header_title">Medicine Reminder</string>
+    <string name="dialog_delete_title">Delete Medicine</string>
+    <string name="dialog_delete_msg">Are you sure you want to delete \"%1$s\"?</string>
+    <string name="dialog_clear_history_title">Clear History</string>
+    <string name="dialog_clear_history_msg">Are you sure you want to clear all dose history records?</string>
+    <string name="dialog_details_title">Medicine Details</string>
+    <string name="dialog_details_msg">Name: %1$s\nType: %2$s\nDosage: %3$s\nTime: %4$s\nStart Date: %5$s\nEnd Date: %6$s\nInstructions: %7$s</string>
+
+    <string name="btn_confirm">Confirm</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_ok">OK</string>
+    <string name="btn_save">Save Medicine</string>
+    <string name="btn_delete">Delete</string>
+
+    <string name="title_add_medicine">Add Medicine</string>
+    <string name="title_edit_medicine">Edit Medicine</string>
+    <string name="label_med_name">Medicine Name</string>
+    <string name="label_med_type">Medicine Type</string>
+    <string name="label_dosage">Dosage</string>
+    <string name="label_time">Scheduled Time</string>
+    <string name="label_start_date">Start Date</string>
+    <string name="label_end_date">End Date</string>
+    <string name="label_instructions">Instructions</string>
+
+    <string name="hint_med_name">Enter medicine name</string>
+    <string name="hint_dosage">Enter dosage (e.g. 500mg, 10ml)</string>
+    <string name="hint_time">Select time (HH:mm)</string>
+    <string name="hint_start_date">Select start date</string>
+    <string name="hint_end_date">Select end date</string>
+    <string name="hint_instructions">Enter instructions (optional)</string>
+
+    <string name="error_med_name_required">Medicine name is required</string>
+    <string name="error_dosage_required">Dosage is required</string>
+    <string name="error_time_required">Scheduled time is required</string>
+    <string name="error_start_date_required">Start date is required</string>
+    <string name="error_end_date_required">End date is required</string>
+    <string name="error_end_date_before_start">End date cannot be before start date</string>
+
+    <string name="status_taken">TAKEN</string>
+    <string name="status_skipped">SKIPPED</string>
+    <string name="msg_taken_logged">Marked %1$s as Taken</string>
+    <string name="msg_skipped_logged">Marked %1$s as Skipped</string>
+    <string name="msg_snoozed">Snoozed %1$s for 10 minutes</string>
+    <string name="msg_med_saved">Medicine saved successfully</string>
+    <string name="msg_med_deleted">Medicine deleted</string>
+    <string name="msg_history_cleared">Dose history cleared</string>
+    <string name="empty_today">No medicines scheduled for today</string>
+    <string name="empty_all_medicines">No medicines found</string>
+    <string name="empty_history">No dose history records yet</string>
+
+    <string name="nav_home">Dashboard</string>
+    <string name="nav_today">Today\'s Schedule</string>
+    <string name="nav_all_medicines">All Medicines</string>
+    <string name="nav_history">History</string>
+    <string name="nav_profile">Profile</string>
+    <string name="desc_overflow">More options</string>
 </resources>

@@ -29,9 +29,10 @@ public class DashboardActivity extends AppCompatActivity {
         MaterialCardView cardHealthTips = findViewById(R.id.cardHealthTips);
         MaterialCardView cardProfile = findViewById(R.id.cardProfile);
 
-        cardMedicines.setOnClickListener(v -> showComingSoonToast(getString(R.string.card_title_medicines)));
-        cardSchedule.setOnClickListener(v -> showComingSoonToast(getString(R.string.card_title_schedule)));
-        cardHistory.setOnClickListener(v -> showComingSoonToast(getString(R.string.card_title_history)));
+        cardMedicines.setOnClickListener(v -> openHomeActivityWithTab(1));
+        cardSchedule.setOnClickListener(v -> openHomeActivityWithTab(0));
+        cardHistory.setOnClickListener(v -> openHomeActivityWithTab(2));
+
         cardDrugInfo.setOnClickListener(v -> showComingSoonToast(getString(R.string.card_title_drug_info)));
         cardHealthTips.setOnClickListener(v -> showComingSoonToast(getString(R.string.card_title_health_tips)));
 
@@ -39,6 +40,12 @@ public class DashboardActivity extends AppCompatActivity {
             Intent intent = new Intent(DashboardActivity.this, ProfileActivity.class);
             startActivity(intent);
         });
+    }
+
+    private void openHomeActivityWithTab(int tabIndex) {
+        Intent intent = new Intent(DashboardActivity.this, HomeActivity.class);
+        intent.putExtra("EXTRA_TAB_INDEX", tabIndex);
+        startActivity(intent);
     }
 
     private void showComingSoonToast(String moduleName) {

@@ -14,8 +14,12 @@
     <color name="text_primary">#212121</color>
     <color name="text_secondary">#757575</color>
 
-    <!-- Accent & Status -->
+    <!-- Accent & Status Colors -->
     <color name="color_accent">#00796B</color>
     <color name="card_border">#E0E0E0</color>
     <color name="error_color">#D32F2F</color>
+
+    <!-- Status Chips -->
+    <color name="status_taken">#2E7D32</color>
+    <color name="status_skipped">#E65100</color>
 </resources>

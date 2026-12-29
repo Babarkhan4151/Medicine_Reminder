@@ -52,6 +52,16 @@
             android:name=".ProfileActivity"
             android:exported="false" />
 
+        <!-- 8. Home Host Activity -->
+        <activity
+            android:name=".HomeActivity"
+            android:exported="false" />
+
+        <!-- 9. Add/Edit Medicine Activity -->
+        <activity
+            android:name=".AddEditMedicineActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
