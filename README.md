@@ -18,19 +18,23 @@ Login -> Forgot Password -> Reset Password -> Login
 
 Demo login: demo@medicine.com / 123456
 
-## Part 2 – Assignment 3 (Data & Navigation)
-Features:
-- Internal SQLite Database (`DatabaseHelper` v1) storing `medicines` and `dose_history` tables.
-- Pre-seeded sample medicines with active date ranges.
-- Main host screen (`HomeActivity`) with `DrawerLayout`, `MaterialToolbar`, `TabLayout`, and `ViewPager2`.
-- 3 Tab Fragments: "Today", "All Medicines", and "History".
-- `MedicineAdapter` and `HistoryAdapter` with `MaterialCardView` layouts and custom click listeners.
-- 2-Column `GridLayout` Dashboard linking cards to specific ViewPager tabs via Intent extras.
-- Toolbar options menu (Add Medicine, SearchView filter, Sort A-Z, Clear History confirmation dialog, Logout).
+## Part 2 – Assignment 3 (Adapters, Data, Menus, Navigation)
+New features:
+- Internal SQLite Database (`DatabaseHelper` v1) storing `medicines` and `dose_history` tables with sample data.
+- RecyclerView custom adapters (`MedicineAdapter`, `HistoryAdapter`) with `MaterialCardView` layouts and custom click listeners.
+- Options menu (Add Medicine, SearchView filter, Sort A-Z, Clear History confirmation dialog, Logout).
 - Context menu on long-press in All Medicines (Edit & Delete with confirmation dialog).
 - Popup menu on 3-dot item overflow (Mark as Taken, Mark as Skipped, Snooze 10 min, Details dialog).
-- `AddEditMedicineActivity` form with TimePickerDialog and DatePickerDialog for creating/editing medicines.
+- Tabs: Today, All Medicines, and History (`HomeActivity` with `DrawerLayout`, `MaterialToolbar`, `TabLayout`, and `ViewPager2`).
+- Navigation drawer: Dashboard, Today, All Medicines, History, Profile, Logout.
+- 2-Column `GridLayout` Dashboard linking cards to specific ViewPager tabs via Intent extras.
+- `AddEditMedicineActivity` form with TimePickerDialog and DatePickerDialog for creating/editing medicines and validation.
 - Adaptive & Legacy custom app launcher icon (teal `#00796B` background + white capsule).
+
+Data source: Internal SQLite database (`DatabaseHelper`).
+
+Navigation flow:
+Dashboard -> HomeActivity (tabs + drawer) -> Add/Edit Medicine
 
 ## Part 3 – Assignment 4 (Offline Sync, Web Services, WebView, Notifications & Alarms)
 Features:
