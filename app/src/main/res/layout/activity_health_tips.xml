@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="@color/background_light"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/teal_700"
+        app:navigationIcon="@drawable/ic_logo"
+        app:title="@string/card_title_health_tips"
+        app:titleTextColor="@color/white" />
+
+    <!-- Address Bar and Navigation Controls -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/surface_light"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp">
+
+        <ImageButton
+            android:id="@+id/btnWebBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Back in web history"
+            android:src="@drawable/ic_history"
+            app:tint="@color/text_primary" />
+
+        <ImageButton
+            android:id="@+id/btnWebForward"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Forward in web history"
+            android:src="@drawable/ic_more_vert"
+            app:tint="@color/text_primary" />
+
+        <EditText
+            android:id="@+id/etUrl"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_weight="1"
+            android:background="@drawable/spinner_background"
+            android:hint="Search or enter web address"
+            android:imeOptions="actionGo"
+            android:inputType="textUri"
+            android:paddingHorizontal="12dp"
+            android:textSize="14sp" />
+
+        <ImageButton
+            android:id="@+id/btnGo"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Go"
+            android:src="@drawable/ic_info"
+            app:tint="@color/teal_700" />
+
+        <ImageButton
+            android:id="@+id/btnWebRefresh"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Refresh page"
+            android:src="@drawable/ic_schedule"
+            app:tint="@color/text_primary" />
+
+    </LinearLayout>
+
+    <!-- Quick Chips Container -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/surface_light"
+        android:paddingHorizontal="8dp"
+        android:paddingBottom="6dp"
+        android:scrollbars="none">
+
+        <com.google.android.material.chip.ChipGroup
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:singleLine="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipMedlinePlus"
+                style="@style/Widget.MaterialComponents.Chip.Action"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="MedlinePlus"
+                app:chipBackgroundColor="@color/background_light"
+                app:chipIcon="@drawable/ic_health_tips"
+                app:chipIconTint="@color/teal_700" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipWHO"
+                style="@style/Widget.MaterialComponents.Chip.Action"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="WHO Health"
+                app:chipBackgroundColor="@color/background_light"
+                app:chipIcon="@drawable/ic_info"
+                app:chipIconTint="@color/teal_700" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipMayoClinic"
+                style="@style/Widget.MaterialComponents.Chip.Action"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Mayo Clinic"
+                app:chipBackgroundColor="@color/background_light"
+                app:chipIcon="@drawable/ic_medicine"
+                app:chipIconTint="@color/teal_700" />
+
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
+
+    <ProgressBar
+        android:id="@+id/progressBarWeb"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:progressTint="@color/teal_700"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tvWebError"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="16dp"
+        android:text="Failed to load page. Please check your internet connection."
+        android:textColor="@color/error_color"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+    <WebView
+        android:id="@+id/webView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>

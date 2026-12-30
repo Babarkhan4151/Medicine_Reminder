@@ -59,7 +59,6 @@ public class TodayFragment extends Fragment {
 
             @Override
             public void onItemLongClick(Medicine medicine, View view, int position) {
-                // Long click handler if needed
             }
         });
 
@@ -99,6 +98,9 @@ public class TodayFragment extends Fragment {
                 logDoseRecord(medicine, "SKIPPED");
                 return true;
             } else if (itemId == R.id.action_snooze) {
+                AppPrefs prefs = new AppPrefs(requireContext());
+                int snoozeMin = prefs.getSnoozeMinutes();
+                ReminderScheduler.scheduleSnooze(requireContext(), medicine, snoozeMin);
                 String msg = getString(R.string.msg_snoozed, medicine.getName());
                 Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show();
                 return true;
@@ -140,7 +142,7 @@ public class TodayFragment extends Fragment {
                 medicine.getName(),
                 medicine.getType(),
                 medicine.getDosage(),
-                medicine.getTime(),
+                TimeUtils.formatTo12h(medicine.getTime()),
                 medicine.getStartDate(),
                 medicine.getEndDate(),
                 medicine.getInstructions() != null ? medicine.getInstructions() : "None");

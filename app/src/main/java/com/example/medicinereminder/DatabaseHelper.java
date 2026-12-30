@@ -19,7 +19,7 @@ import java.util.Locale;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "medicine.db";
-    private static final int DATABASE_VERSION = 1;
+    private static final int DATABASE_VERSION = 2;
 
     // Table Names
     public static final String TABLE_MEDICINES = "medicines";
@@ -34,6 +34,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String KEY_MED_START_DATE = "start_date";
     public static final String KEY_MED_END_DATE = "end_date";
     public static final String KEY_MED_INSTRUCTIONS = "instructions";
+    public static final String KEY_MED_SYNCED = "synced";
 
     // Dose History Table Columns
     public static final String KEY_HIST_ID = "id";
@@ -66,7 +67,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 + KEY_MED_TIME + " TEXT,"
                 + KEY_MED_START_DATE + " TEXT,"
                 + KEY_MED_END_DATE + " TEXT,"
-                + KEY_MED_INSTRUCTIONS + " TEXT"
+                + KEY_MED_INSTRUCTIONS + " TEXT,"
+                + KEY_MED_SYNCED + " INTEGER DEFAULT 0"
                 + ")";
 
         String CREATE_DOSE_HISTORY_TABLE = "CREATE TABLE " + TABLE_DOSE_HISTORY + "("
@@ -86,9 +88,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_MEDICINES);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_DOSE_HISTORY);
-        onCreate(db);
+        if (oldVersion < 2) {
+            try {
+                db.execSQL("ALTER TABLE " + TABLE_MEDICINES + " ADD COLUMN " + KEY_MED_SYNCED + " INTEGER DEFAULT 0;");
+            } catch (Exception ignored) {
+            }
+        }
     }
 
     private void seedSampleData(SQLiteDatabase db) {
@@ -117,6 +122,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         values.put(KEY_MED_START_DATE, startDate);
         values.put(KEY_MED_END_DATE, endDate);
         values.put(KEY_MED_INSTRUCTIONS, instructions);
+        values.put(KEY_MED_SYNCED, 0);
         db.insert(TABLE_MEDICINES, null, values);
     }
 
@@ -130,6 +136,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         values.put(KEY_MED_START_DATE, medicine.getStartDate());
         values.put(KEY_MED_END_DATE, medicine.getEndDate());
         values.put(KEY_MED_INSTRUCTIONS, medicine.getInstructions());
+        values.put(KEY_MED_SYNCED, 0);
         return db.insert(TABLE_MEDICINES, null, values);
     }
 
@@ -143,7 +150,15 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         values.put(KEY_MED_START_DATE, medicine.getStartDate());
         values.put(KEY_MED_END_DATE, medicine.getEndDate());
         values.put(KEY_MED_INSTRUCTIONS, medicine.getInstructions());
+        values.put(KEY_MED_SYNCED, 0); // Mark unsynced on edit
         return db.update(TABLE_MEDICINES, values, KEY_MED_ID + " = ?", new String[]{String.valueOf(medicine.getId())});
+    }
+
+    public void markMedicineSynced(long id) {
+        SQLiteDatabase db = getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(KEY_MED_SYNCED, 1);
+        db.update(TABLE_MEDICINES, values, KEY_MED_ID + " = ?", new String[]{String.valueOf(id)});
     }
 
     public int deleteMedicine(long id) {
@@ -155,6 +170,19 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         List<Medicine> list = new ArrayList<>();
         SQLiteDatabase db = getReadableDatabase();
         Cursor cursor = db.query(TABLE_MEDICINES, null, null, null, null, null, KEY_MED_NAME + " ASC");
+        if (cursor != null) {
+            while (cursor.moveToNext()) {
+                list.add(cursorToMedicine(cursor));
+            }
+            cursor.close();
+        }
+        return list;
+    }
+
+    public List<Medicine> getUnsyncedMedicines() {
+        List<Medicine> list = new ArrayList<>();
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor cursor = db.query(TABLE_MEDICINES, null, KEY_MED_SYNCED + " = 0", null, null, null, null);
         if (cursor != null) {
             while (cursor.moveToNext()) {
                 list.add(cursorToMedicine(cursor));
@@ -251,7 +279,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         String startDate = cursor.getString(cursor.getColumnIndexOrThrow(KEY_MED_START_DATE));
         String endDate = cursor.getString(cursor.getColumnIndexOrThrow(KEY_MED_END_DATE));
         String instructions = cursor.getString(cursor.getColumnIndexOrThrow(KEY_MED_INSTRUCTIONS));
-        return new Medicine(id, name, type, dosage, time, startDate, endDate, instructions);
+        int synced = 0;
+        int syncedIndex = cursor.getColumnIndex(KEY_MED_SYNCED);
+        if (syncedIndex != -1) {
+            synced = cursor.getInt(syncedIndex);
+        }
+        return new Medicine(id, name, type, dosage, time, startDate, endDate, instructions, synced);
     }
 
     private DoseRecord cursorToDoseRecord(Cursor cursor) {

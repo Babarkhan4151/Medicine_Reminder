@@ -153,6 +153,7 @@ public class AllMedicinesFragment extends Fragment {
                 .setTitle(R.string.dialog_delete_title)
                 .setMessage(msg)
                 .setPositiveButton(R.string.btn_delete, (dialog, which) -> {
+                    ReminderScheduler.cancel(requireContext(), medicine.getId());
                     databaseHelper.deleteMedicine(medicine.getId());
                     Toast.makeText(requireContext(), R.string.msg_med_deleted, Toast.LENGTH_SHORT).show();
                     loadData();
@@ -174,6 +175,9 @@ public class AllMedicinesFragment extends Fragment {
                 logDoseRecord(medicine, "SKIPPED");
                 return true;
             } else if (itemId == R.id.action_snooze) {
+                AppPrefs prefs = new AppPrefs(requireContext());
+                int snoozeMin = prefs.getSnoozeMinutes();
+                ReminderScheduler.scheduleSnooze(requireContext(), medicine, snoozeMin);
                 String msg = getString(R.string.msg_snoozed, medicine.getName());
                 Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show();
                 return true;
@@ -215,7 +219,7 @@ public class AllMedicinesFragment extends Fragment {
                 medicine.getName(),
                 medicine.getType(),
                 medicine.getDosage(),
-                medicine.getTime(),
+                TimeUtils.formatTo12h(medicine.getTime()),
                 medicine.getStartDate(),
                 medicine.getEndDate(),
                 medicine.getInstructions() != null ? medicine.getInstructions() : "None");

@@ -22,4 +22,23 @@
     <!-- Status Chips -->
     <color name="status_taken">#2E7D32</color>
     <color name="status_skipped">#E65100</color>
+
+    <!-- Module Colors & Backgrounds -->
+    <color name="module_medicines">#00796B</color>
+    <color name="module_medicines_bg">#E0F2F1</color>
+
+    <color name="module_schedule">#1976D2</color>
+    <color name="module_schedule_bg">#E3F2FD</color>
+
+    <color name="module_history">#7B1FA2</color>
+    <color name="module_history_bg">#F3E5F5</color>
+
+    <color name="module_drug_info">#E65100</color>
+    <color name="module_drug_info_bg">#FFF3E0</color>
+
+    <color name="module_health_tips">#388E3C</color>
+    <color name="module_health_tips_bg">#E8F5E9</color>
+
+    <color name="module_profile">#455A64</color>
+    <color name="module_profile_bg">#ECEFF1</color>
 </resources>

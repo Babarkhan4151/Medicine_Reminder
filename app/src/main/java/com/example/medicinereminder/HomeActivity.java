@@ -1,7 +1,14 @@
 package com.example.medicinereminder;
 
+import android.Manifest;
+import android.app.AlarmManager;
+import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -13,6 +20,8 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
@@ -27,6 +36,8 @@ import com.google.android.material.tabs.TabLayoutMediator;
  * Main host activity containing DrawerLayout, Toolbar, TabLayout, ViewPager2, and FAB.
  */
 public class HomeActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
+
+    private static final int PERMISSION_REQUEST_NOTIFICATIONS = 1001;
 
     private DrawerLayout drawerLayout;
     private ViewPager2 viewPager;
@@ -131,6 +142,42 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         } else {
             fabAddMedicine.hide();
         }
+
+        checkNotificationPermissions();
+        ReminderScheduler.rescheduleAll(this);
+    }
+
+    private void checkNotificationPermissions() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.POST_NOTIFICATIONS}, PERMISSION_REQUEST_NOTIFICATIONS);
+            }
+        }
+
+        if (Build.VERSION.SDK_INT >= 31) {
+            AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+            if (alarmManager != null && !alarmManager.canScheduleExactAlarms()) {
+                showExactAlarmPermissionDialog();
+            }
+        }
+    }
+
+    private void showExactAlarmPermissionDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle("Exact Alarm Permission Required")
+                .setMessage("To receive medicine reminders precisely on time, please allow exact alarms in system settings.")
+                .setPositiveButton("Open Settings", (dialog, which) -> {
+                    if (Build.VERSION.SDK_INT >= 31) {
+                        try {
+                            Intent intent = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM);
+                            intent.setData(Uri.parse("package:" + getPackageName()));
+                            startActivity(intent);
+                        } catch (Exception ignored) {
+                        }
+                    }
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 
     private void openAddMedicineScreen() {
@@ -193,6 +240,9 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         } else if (id == R.id.action_clear_history) {
             confirmClearHistory();
             return true;
+        } else if (id == R.id.action_settings) {
+            startActivity(new Intent(HomeActivity.this, SettingsActivity.class));
+            return true;
         } else if (id == R.id.action_logout) {
             performLogout();
             return true;
@@ -239,6 +289,8 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         } else if (id == R.id.nav_profile) {
             Intent intent = new Intent(HomeActivity.this, ProfileActivity.class);
             startActivity(intent);
+        } else if (id == R.id.nav_settings) {
+            startActivity(new Intent(HomeActivity.this, SettingsActivity.class));
         } else if (id == R.id.nav_logout) {
             performLogout();
         }

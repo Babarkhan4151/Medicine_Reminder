@@ -12,11 +12,16 @@ public class Medicine {
     private String startDate;
     private String endDate;
     private String instructions;
+    private int synced; // 0 = unsynced, 1 = synced
 
     public Medicine() {
     }
 
     public Medicine(long id, String name, String type, String dosage, String time, String startDate, String endDate, String instructions) {
+        this(id, name, type, dosage, time, startDate, endDate, instructions, 0);
+    }
+
+    public Medicine(long id, String name, String type, String dosage, String time, String startDate, String endDate, String instructions, int synced) {
         this.id = id;
         this.name = name;
         this.type = type;
@@ -25,16 +30,11 @@ public class Medicine {
         this.startDate = startDate;
         this.endDate = endDate;
         this.instructions = instructions;
+        this.synced = synced;
     }
 
     public Medicine(String name, String type, String dosage, String time, String startDate, String endDate, String instructions) {
-        this.name = name;
-        this.type = type;
-        this.dosage = dosage;
-        this.time = time;
-        this.startDate = startDate;
-        this.endDate = endDate;
-        this.instructions = instructions;
+        this(0, name, type, dosage, time, startDate, endDate, instructions, 0);
     }
 
     public long getId() {
@@ -99,5 +99,17 @@ public class Medicine {
 
     public void setInstructions(String instructions) {
         this.instructions = instructions;
+    }
+
+    public int getSynced() {
+        return synced;
+    }
+
+    public void setSynced(int synced) {
+        this.synced = synced;
+    }
+
+    public boolean isSynced() {
+        return synced == 1;
     }
 }

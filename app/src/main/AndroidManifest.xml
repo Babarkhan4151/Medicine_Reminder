@@ -2,6 +2,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Permissions -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -22,45 +29,69 @@
             </intent-filter>
         </activity>
 
-        <!-- 2. Login Activity -->
+        <!-- Part 1 Activities -->
         <activity
             android:name=".LoginActivity"
             android:exported="false" />
 
-        <!-- 3. Register Activity -->
         <activity
             android:name=".RegisterActivity"
             android:exported="false" />
 
-        <!-- 4. Forgot Password Activity -->
         <activity
             android:name=".ForgotPasswordActivity"
             android:exported="false" />
 
-        <!-- 5. Reset Password Activity -->
         <activity
             android:name=".ResetPasswordActivity"
             android:exported="false" />
 
-        <!-- 6. Dashboard Activity -->
         <activity
             android:name=".DashboardActivity"
             android:exported="false" />
 
-        <!-- 7. Profile Activity -->
         <activity
             android:name=".ProfileActivity"
             android:exported="false" />
 
-        <!-- 8. Home Host Activity -->
+        <!-- Part 2 Activities -->
         <activity
             android:name=".HomeActivity"
             android:exported="false" />
 
-        <!-- 9. Add/Edit Medicine Activity -->
         <activity
             android:name=".AddEditMedicineActivity"
             android:exported="false" />
+
+        <!-- Part 3 Activities -->
+        <activity
+            android:name=".DrugInfoActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".HealthTipsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false" />
+
+        <!-- Broadcast Receivers -->
+        <receiver
+            android:name=".ReminderReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".ActionReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
 
     </application>
 

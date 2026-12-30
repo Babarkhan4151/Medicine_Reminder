@@ -4,11 +4,14 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
+import android.widget.ImageView;
 import androidx.appcompat.app.AppCompatActivity;
 
 /**
  * Splash screen shown on launcher.
- * Navigates to DashboardActivity if user is logged in, or LoginActivity otherwise.
+ * Applies saved dark mode theme, animates logo, and navigates to DashboardActivity or LoginActivity.
  */
 public class SplashActivity extends AppCompatActivity {
 
@@ -16,8 +19,15 @@ public class SplashActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        new AppPrefs(this).applyDarkMode();
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
+
+        ImageView ivLogo = findViewById(R.id.ivLogo);
+        if (ivLogo != null) {
+            Animation anim = AnimationUtils.loadAnimation(this, R.anim.fade_scale_in);
+            ivLogo.startAnimation(anim);
+        }
 
         UserStore userStore = new UserStore(this);
 

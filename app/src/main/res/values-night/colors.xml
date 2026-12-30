@@ -22,4 +22,23 @@
     <!-- Status Chips -->
     <color name="status_taken">#66BB6A</color>
     <color name="status_skipped">#FFA726</color>
+
+    <!-- Module Colors & Backgrounds for Night Mode -->
+    <color name="module_medicines">#80CBC4</color>
+    <color name="module_medicines_bg">#004D40</color>
+
+    <color name="module_schedule">#90CAF9</color>
+    <color name="module_schedule_bg">#0D47A1</color>
+
+    <color name="module_history">#CE93D8</color>
+    <color name="module_history_bg">#4A148C</color>
+
+    <color name="module_drug_info">#FFCC80</color>
+    <color name="module_drug_info_bg">#E65100</color>
+
+    <color name="module_health_tips">#A5D6A7</color>
+    <color name="module_health_tips_bg">#1B5E20</color>
+
+    <color name="module_profile">#B0BEC5</color>
+    <color name="module_profile_bg">#263238</color>
 </resources>

@@ -196,12 +196,15 @@ public class AddEditMedicineActivity extends AppCompatActivity {
             return;
         }
 
-        Medicine medicine = new Medicine(medicineId, name, type, dosage, time, startDate, endDate, instructions);
+        Medicine medicine = new Medicine(medicineId, name, type, dosage, time, startDate, endDate, instructions, 0);
 
         if (medicineId > 0) {
             databaseHelper.updateMedicine(medicine);
+            ReminderScheduler.schedule(this, medicine);
         } else {
-            databaseHelper.addMedicine(medicine);
+            long newId = databaseHelper.addMedicine(medicine);
+            medicine.setId(newId);
+            ReminderScheduler.schedule(this, medicine);
         }
 
         Toast.makeText(this, R.string.msg_med_saved, Toast.LENGTH_SHORT).show();

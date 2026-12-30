@@ -42,7 +42,7 @@ public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.ViewHold
 
         holder.tvMedName.setText(record.getMedicineName());
 
-        String timeInfo = "Scheduled: " + record.getScheduledTime() + " | Action: " + record.getActionTime();
+        String timeInfo = "Scheduled: " + TimeUtils.formatTo12h(record.getScheduledTime()) + " | Action: " + record.getActionTime();
         holder.tvTimeInfo.setText(timeInfo);
 
         holder.tvStatus.setText(record.getStatus());
@@ -52,10 +52,10 @@ public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.ViewHold
 
         if ("TAKEN".equalsIgnoreCase(record.getStatus())) {
             statusColor = ContextCompat.getColor(context, R.color.status_taken);
-            bgColor = Color.parseColor("#E8F5E9"); // Light green
+            bgColor = Color.parseColor("#E8F5E9");
         } else {
             statusColor = ContextCompat.getColor(context, R.color.status_skipped);
-            bgColor = Color.parseColor("#FFF3E0"); // Light orange
+            bgColor = Color.parseColor("#FFF3E0");
         }
 
         holder.tvStatus.setTextColor(statusColor);

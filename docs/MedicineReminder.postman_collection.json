@@ -1,0 +1,96 @@
+{
+	"info": {
+		"_postman_id": "a8c2d1b0-4f5e-49d7-8e31-9f939316491e",
+		"name": "Medicine Reminder APIs",
+		"description": "Postman Collection for openFDA Drug Label Search and JSONPlaceholder Sync APIs used in Medicine Reminder System app.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. openFDA Drug Label Search (Ibuprofen)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api.fda.gov/drug/label.json?search=openfda.generic_name:\"ibuprofen\"&limit=1",
+					"protocol": "https",
+					"host": [
+						"api",
+						"fda",
+						"gov"
+					],
+					"path": [
+						"drug",
+						"label.json"
+					],
+					"query": [
+						{
+							"key": "search",
+							"value": "openfda.generic_name:\"ibuprofen\""
+						},
+						{
+							"key": "limit",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2. JSONPlaceholder GET Sample Posts",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://jsonplaceholder.typicode.com/posts?_limit=3",
+					"protocol": "https",
+					"host": [
+						"jsonplaceholder",
+						"typicode",
+						"com"
+					],
+					"path": [
+						"posts"
+					],
+					"query": [
+						{
+							"key": "_limit",
+							"value": "3"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3. JSONPlaceholder POST Sync Medicine",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"Panadol 500mg\",\n  \"body\": \"Dosage: 500mg, Time: 08:00, Dates: 2025-01-01 to 2025-12-31, Instructions: Take after meals with water\",\n  \"userId\": 1\n}"
+				},
+				"url": {
+					"raw": "https://jsonplaceholder.typicode.com/posts",
+					"protocol": "https",
+					"host": [
+						"jsonplaceholder",
+						"typicode",
+						"com"
+					],
+					"path": [
+						"posts"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
